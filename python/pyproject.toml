@@ -29,6 +29,7 @@ dependencies = ["numpy>=1.22"]
 miskal = "miskal.cli:main"
 
 [project.urls]
+Homepage = "https://www.freyavoice.ai/miskal"
 Source = "https://github.com/freyavoiceai/miskal"
 Model = "https://huggingface.co/freyavoice/miskal-en"
 
