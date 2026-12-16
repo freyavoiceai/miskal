@@ -1,4 +1,4 @@
-"""The miskal Rust engine (miskal/ in github.com/erayyap/balbal), prebuilt in miskal/_native, called through ctypes."""
+"""The miskal Rust engine (github.com/freyavoiceai/miskal), prebuilt in miskal/_native, called through ctypes."""
 import ctypes
 import json
 import os
@@ -48,8 +48,8 @@ def library():
     if _lib is None:
         path = library_path()
         if not path.is_file():
-            raise OSError(f'miskal: no engine library for this platform ({path.name}); build miskal/ from '
-                          'github.com/erayyap/balbal and set MISKAL_LIB to the library')
+            raise OSError(f'miskal: no engine library for this platform ({path.name}); build it from '
+                          'github.com/freyavoiceai/miskal and set MISKAL_LIB to the library')
         lib = ctypes.CDLL(str(path))
         lib.lct_load_json.restype = ctypes.c_void_p
         lib.lct_load_json.argtypes = [ctypes.c_char_p] * 3

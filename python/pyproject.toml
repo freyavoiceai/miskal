@@ -29,7 +29,7 @@ dependencies = ["numpy>=1.22"]
 miskal = "miskal.cli:main"
 
 [project.urls]
-Source = "https://github.com/erayyap/balbal/tree/main/miskal"
+Source = "https://github.com/freyavoiceai/miskal"
 Model = "https://huggingface.co/freyavoice/miskal-en"
 
 [tool.setuptools]

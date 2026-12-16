@@ -70,5 +70,5 @@ model = miskal.load(model_file=path)
 
 ## Source and license
 
-The engine and this package are in [github.com/erayyap/balbal](https://github.com/erayyap/balbal/tree/main/miskal) under `miskal/`.
+The engine and this package are in [github.com/freyavoiceai/miskal](https://github.com/freyavoiceai/miskal).
 Code and miskal-en weights: Apache 2.0.
