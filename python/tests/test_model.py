@@ -31,3 +31,14 @@ def test_speech(model, capsys, tmp_path):
     if model.name == 'miskal-en': assert main([path]) == 0 and capsys.readouterr().out.strip() == text
     assert main(['run', '--json', '-m', model.name, '-o', str(tmp_path), path]) == 0
     assert list(tmp_path.glob('*.json'))
+
+
+def test_old_model_dir(tmp_path):
+    from shutil import copyfile
+    from miskal import hub
+    folder = hub.download('miskal-en')
+    for name in hub.files('miskal-en'):
+        copyfile(folder / name, tmp_path / name.replace('.fry', '.lct2'))
+    assert miskal.load(model_dir=tmp_path).name == 'miskal-en'
+    with pytest.raises(FileNotFoundError):
+        miskal.load(model_dir=tmp_path, model_file=tmp_path / 'missing.fry')
