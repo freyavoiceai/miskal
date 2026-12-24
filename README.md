@@ -109,6 +109,10 @@ One handle can serve several threads at once (the model is read-only). Example: 
 reported decoding); keys: `lm`, `preset`, `beam`, `blank_bias`, `ctc_weight`, `lm_weight`, `ins_bonus`, `loops`, `offsets`, `rms_db`,
 `threads`, `kernel`, `tight`. On an error it returns NULL and `lct_last_error()` says why; `lct_version()` gives the engine version.
 
+## ESP32-S3
+
+[`esp32/`](esp32/) runs miskal-en on an ESP32-S3 (8 MB PSRAM, 16 MB flash): continuous speech to text on the chip, faster than real time.
+
 ## Design
 
 - `.fry` loader: zstd header, rANS-coded weight codes (constriction 0.5.0), fp16 scales and small tensors (LCT3: all scales
